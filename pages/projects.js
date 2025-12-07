@@ -1,0 +1,163 @@
+"use client";
+import { motion } from "framer-motion";
+
+export default function Projects() {
+    const projects = [
+
+        {
+            title: "AI Code Explainer",
+            desc: "Web app to help developers understand code using Groq AI API. Features: line-by-line explanations, bug detection, suggestions. Frontend: React (Firebase), Backend: Node.js/Express (Railway). Demonstrates full-stack dev & AI integration. ",
+            demo: "https://ai-code-explainer-716e6.web.app/",
+            github: "https://github.com/chamod533/ai-code-explainer-backend"
+        },
+
+        {
+            title: "PetCare (E-Commerce Platform)",
+            desc: "Full-featured online store for pet products. Features: product browsing, authentication, cart & checkout, Stripe payments, admin dashboard, MongoDB backend. Tech Stack: MERN + Stripe.",
+         
+            github: "https://github.com/chamod533"
+        },
+
+        {
+            title: "Real-Time Weather App",
+            desc: "React app fetching live weather by city. Features: OpenWeatherMap API integration, Firebase Firestore for search history, responsive UI.",
+            demo: "https://weather-app-64e03.web.app/",
+            github: "https://github.com/chamod533/Weather-App"
+        },
+
+        {
+            title: "React Movie Search App",
+            desc: "Built with Vite, uses movie API to show details and posters. Features: dynamic search, deployed on Firebase.",
+            demo: "https://movie-app-41fd1.web.app/",
+            github: "https://github.com/chamod533/movie-app"
+        },
+
+        {
+            title: "Doctor Channeling System",
+            desc: "Responsive hospital appointment booking system. Features: online appointment booking, responsive UI. Tech: HTML, CSS, Bootstrap, PHP, HeidiSQL.",
+         
+            github: "https://github.com/chamod533/hospital-appointment-management"
+        },
+
+        {
+            title: "Movie Hall Seat Booking System",
+            desc: "Complete seat booking app using C# WinForms and MySQL. Features: movie/showtime selection, real-time seat availability, prevents duplicate bookings. Tech Stack: C# (.NET 8, WinForms), MySQL, Visual Studio Code.",
+           
+            github: "https://github.com/chamod533/MovieHallBookingGUI"
+        },
+
+
+        {
+            title: "Sales Data Analysis System",
+            desc: "Desktop-based system for Sampath Food City to automate sales monitoring. Features: User Registration & Login, Sales Data Analysis Dashboard, MySQL Database Integration, Clean Swing UI. Tech Stack: Java, Swing, MySQL, JDBC. Status: In Progress.",
+            github: "https://github.com/chamod533/Sampath-Sales-Analysis"
+        },
+
+        {
+            title: "Music Playlist Manager",
+            desc: "Desktop app using Java Swing. Features: add/remove tracks, sequential/shuffled playback, playlist sorting, graphical interface, OOP & Abstract Data Types.",
+           
+            github: "https://github.com/chamod533/PlaylistManager"
+        },
+
+
+    ];
+
+    return (
+        <div className="font-sans">
+
+            {/* NAVBAR */}
+            <nav className="flex justify-between items-center px-12 py-6 bg-black text-white">
+                <h2 className="text-lime-300 text-2xl font-bold">Chamod.</h2>
+                <div className="hidden md:flex gap-8 text-lg">
+                    <a href="/" className="hover:text-lime-300">HOME</a>
+                    <a href="/projects" className="hover:text-lime-300">PROJECTS</a>
+                    <a href="/about" className="hover:text-lime-300">ABOUT ME</a>
+                    <a href="/contact" className="hover:text-lime-300">CONTACT</a>
+                </div>
+                <a
+                    href="/contact"
+                    className="bg-lime-300 text-black font-bold px-6 py-2 rounded-lg hover:bg-lime-400"
+                >
+                    Let’s Talk
+                </a>
+            </nav>
+
+            {/* MAIN PROJECTS SECTION */}
+            <div className="flex flex-col md:flex-row h-[calc(100vh-96px)]">
+
+                {/* LEFT SIDE */}
+                <div className="flex-1 bg-black text-white p-16 flex flex-col justify-start overflow-y-auto">
+                    <motion.h1
+                        initial={{ opacity: 0, y: -50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1 }}
+                        className="text-5xl font-bold mb-6"
+                    >
+                        My Projects
+                    </motion.h1>
+
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.3, duration: 1 }}
+                        className="text-lg mb-10"
+                    >
+                        Here are some of the projects I have built.
+                    </motion.p>
+
+                    <motion.ul
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.5, duration: 1 }}
+                        className="flex flex-col gap-6 text-lg"
+                    >
+                        {projects.map((project, index) => (
+                            <motion.li
+                                key={index}
+                                whileHover={{ scale: 1.03 }}
+                                className="bg-lime-300 text-black font-semibold px-5 py-4 rounded-xl shadow-lg cursor-pointer transition transform"
+                            >
+                                <strong>⭐ {project.title}</strong>
+                                <p className="mt-2 text-sm font-normal">{project.desc}</p>
+
+                                {/* NEW: LINKS */}
+                                
+
+                                <div className="mt-3 flex gap-6 text-sm underline">
+                                    {project.demo && <a href={project.demo} target="_blank">Live Demo</a>}
+                                    {project.github && <a href={project.github} target="_blank">GitHub</a>}
+                                </div>
+
+                            </motion.li>
+                        ))}
+                    </motion.ul>
+                </div>
+
+                {/* RIGHT SIDE IMAGE */}
+                <div
+                    style={{
+                        flex: 0.6,
+                        background: "#a4ff00",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        overflow: "hidden",
+                    }}
+                >
+                    <img
+                        src="/cham.png"
+                        alt="Portfolio Person"
+                        style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            borderRadius: "0px",
+                        }}
+                    />
+                </div>
+
+            </div>
+        </div>
+    );
+}
