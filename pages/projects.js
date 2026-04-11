@@ -3,6 +3,30 @@ import { motion } from "framer-motion";
 
 export default function Projects() {
     const projects = [
+        
+        // --- NEW PROJECTS ADDED HERE ---
+        
+        {
+            title: "Bainance (Crypto Dashboard)",
+            desc: "A cryptocurrency dashboard or trading platform interface. Features responsive design and modern UI components. Tech Stack: React/Next.js, deployed on Vercel.",
+            demo: "https://bainance-k9yl.vercel.app/",
+            
+        },
+
+        {
+            title: "OMI Card Game",
+            desc: "Web-based implementation of the traditional card game Omi. Features game logic, interactive UI, and multiplayer functionality. Tech Stack: React, Firebase.",
+            demo: "https://omi-game-f5674.web.app/",
+            
+        },
+
+        {
+            title: "React Native Expo Tabs",
+            desc: "A mobile application template featuring tab-based navigation. Built to demonstrate smooth transitions and structure using Expo Router. Tech Stack: React Native, Expo.",
+            github: "https://github.com/chamod533/react-native-expo-tabs"
+        },
+
+        // --- EXISTING PROJECTS ---
 
         {
             title: "AI Code Explainer",
@@ -14,7 +38,6 @@ export default function Projects() {
         {
             title: "PetCare (E-Commerce Platform)",
             desc: "Full-featured online store for pet products. Features: product browsing, authentication, cart & checkout, Stripe payments, admin dashboard, MongoDB backend. Tech Stack: MERN + Stripe.",
-         
             github: "https://github.com/chamod533"
         },
 
@@ -35,17 +58,14 @@ export default function Projects() {
         {
             title: "Doctor Channeling System",
             desc: "Responsive hospital appointment booking system. Features: online appointment booking, responsive UI. Tech: HTML, CSS, Bootstrap, PHP, HeidiSQL.",
-         
             github: "https://github.com/chamod533/hospital-appointment-management"
         },
 
         {
             title: "Movie Hall Seat Booking System",
             desc: "Complete seat booking app using C# WinForms and MySQL. Features: movie/showtime selection, real-time seat availability, prevents duplicate bookings. Tech Stack: C# (.NET 8, WinForms), MySQL, Visual Studio Code.",
-           
             github: "https://github.com/chamod533/MovieHallBookingGUI"
         },
-
 
         {
             title: "Sales Data Analysis System",
@@ -56,10 +76,8 @@ export default function Projects() {
         {
             title: "Music Playlist Manager",
             desc: "Desktop app using Java Swing. Features: add/remove tracks, sequential/shuffled playback, playlist sorting, graphical interface, OOP & Abstract Data Types.",
-           
             github: "https://github.com/chamod533/PlaylistManager"
         },
-
 
     ];
 
@@ -121,12 +139,9 @@ export default function Projects() {
                                 <strong>⭐ {project.title}</strong>
                                 <p className="mt-2 text-sm font-normal">{project.desc}</p>
 
-                                {/* NEW: LINKS */}
-                                
-
                                 <div className="mt-3 flex gap-6 text-sm underline">
-                                    {project.demo && <a href={project.demo} target="_blank">Live Demo</a>}
-                                    {project.github && <a href={project.github} target="_blank">GitHub</a>}
+                                    {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Live Demo</a>}
+                                    {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
                                 </div>
 
                             </motion.li>
