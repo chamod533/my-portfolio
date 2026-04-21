@@ -14,7 +14,7 @@ export default function Home() {
       setText(fullText.slice(0, index + 1));
       index++;
       if (index === fullText.length) clearInterval(interval);
-    }, 150); // typing speed in ms
+    }, 150);
 
     return () => clearInterval(interval);
   }, []);
@@ -35,7 +35,7 @@ export default function Home() {
           href="/contact"
           className="bg-lime-300 text-black font-bold px-6 py-2 rounded-lg hover:bg-lime-400"
         >
-          Let’s Talk
+          Let's Talk
         </a>
       </nav>
 
@@ -59,7 +59,6 @@ export default function Home() {
           >
             I'm Chamod
           </motion.h1>
-
 
           {/* TYPING EFFECT */}
           <motion.h2
@@ -102,7 +101,6 @@ export default function Home() {
               Get in touch →
             </a>
           </motion.div>
-
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -154,15 +152,11 @@ export default function Home() {
           style={{
             flex: 0.5,
             background: "#a4ff00",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-start",
-            paddingLeft: "40px",
             position: "relative",
-            overflow: "visible",
+            overflow: "hidden",
           }}
         >
-          {/* Background glow (optional, like before) */}
+          {/* Background glow */}
           <div
             style={{
               position: "absolute",
@@ -176,49 +170,40 @@ export default function Home() {
             }}
           />
 
-          {/* Image */}
+          {/* Image — anchored to bottom so it fills down to the edge */}
           <img
             src="/cham.png"
             alt="Portfolio Person"
             style={{
               position: "absolute",
-              left: "-275px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              width: "665px",
-              height: "auto",
-              borderRadius: "10px",
+              bottom: "0",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "auto",
+              height: "95%",
               zIndex: 10,
               maxWidth: "none",
             }}
           />
 
-          {/* Experience & Tech Logos */}
+          {/* Tech Logos — pinned to right */}
           <div
             style={{
               position: "absolute",
               right: "20px",
-              top: "69%",
-              transform: "translateY(-50%)",
+              bottom: "60px",
               display: "flex",
               flexDirection: "column",
-
               gap: "20px",
               zIndex: 15,
             }}
           >
-            {/* Example icons, replace with your logos */}
-            <img src="/re.png" alt="React" style={{ width: "45px", height: "45px", border: "none", borderRadius: "20px" }} />
-            <img src="node.png" alt="Node.js" style={{ width: "45px", height: "45px", border: "none", borderRadius: "20px" }} />
-            <img src="/java.png" alt="Java" style={{ width: "45px", height: "45px", border: "none", borderRadius: "20px" }} />
-
-
-            <img src="/mongo.png" alt="MongoDB" style={{ width: "45px", height: "45px", border: "none", borderRadius: "20px" }} />
-
+            <img src="/re.png" alt="React" style={{ width: "45px", height: "45px", borderRadius: "20px" }} />
+            <img src="/node.png" alt="Node.js" style={{ width: "45px", height: "45px", borderRadius: "20px" }} />
+            <img src="/java.png" alt="Java" style={{ width: "45px", height: "45px", borderRadius: "20px" }} />
+            <img src="/mongo.png" alt="MongoDB" style={{ width: "45px", height: "45px", borderRadius: "20px" }} />
           </div>
         </div>
-
-
 
       </div>
     </div>
